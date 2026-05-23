@@ -1,0 +1,6 @@
+action_id,incident_id,description,owner,due_date,completed_at,status,risk_level
+ACT-001,INC-2026-001,Добавить change conflict check перед релизом,Release Management,2026-05-15,,In Progress,High
+ACT-002,INC-2026-001,Обновить runbook переключения интеграционного маршрута,Integration Platform,2026-05-12,2026-05-11,Completed,Medium
+ACT-003,INC-2026-006,Проверить индексы и добавить мониторинг долгих запросов,DBA,2026-05-18,,Open,High
+ACT-004,INC-2026-008,Добавить alert на рост lag очереди сообщений,Monitoring Team,2026-05-20,,Open,High
+ACT-005,INC-2026-012,Ввести контроль качества ETL-данных перед публикацией отчёта,DWH,2026-05-28,,Planned,Medium

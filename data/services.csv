@@ -1,0 +1,8 @@
+service_name,criticality,owner_team,business_operation
+Payments API,Critical,Integration Platform,Платежи и переводы
+Mobile Banking,Critical,Mobile Backend,Авторизация клиента / платежи
+Card Processing,Critical,Processing Integration,Карточные операции
+CRM Integration,Medium,CRM Integration,Обработка обращений
+Reporting DWH,High,DWH,Управленческая и регуляторная отчётность
+Anti-Fraud Service,High,Anti-Fraud,Проверка операций
+Service Desk Portal,Medium,ITSM Tools,Внутренние заявки

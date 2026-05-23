@@ -1,0 +1,11 @@
+incident_id,opened_at,resolved_at,severity,status,it_service,business_operation,root_cause_category,impact_level,owner_team,sla_breached,customer_impact
+INC-2026-001,2026-05-05 09:12,2026-05-05 11:20,Critical,Closed,Payments API,Платежи и переводы,Change/Deployment,High,Integration Platform,true,true
+INC-2026-002,2026-05-06 13:05,2026-05-06 14:40,High,Closed,Mobile Banking,Авторизация клиента,Application,Medium,Mobile Backend,false,true
+INC-2026-003,2026-05-07 15:30,2026-05-07 20:10,High,Closed,CRM Integration,Обработка обращений,Integration,Medium,CRM Integration,true,false
+INC-2026-004,2026-05-08 10:00,,Medium,In Progress,Reporting DWH,Управленческая отчётность,Database,Low,DWH,false,false
+INC-2026-005,2026-05-09 08:22,2026-05-09 09:10,Medium,Closed,Payments API,Платежи и переводы,Infrastructure,Medium,Platform Ops,false,true
+INC-2026-006,2026-05-10 17:45,2026-05-10 23:05,High,Closed,Card Processing,Карточные операции,Database,High,DBA,true,true
+INC-2026-007,2026-05-11 11:14,2026-05-11 12:00,Low,Closed,Service Desk Portal,Внутренние заявки,Application,Low,ITSM Tools,false,false
+INC-2026-008,2026-05-12 19:30,2026-05-13 04:15,Critical,Closed,Mobile Banking,Платежи и переводы,Integration,High,Integration Platform,true,true
+INC-2026-009,2026-05-13 12:00,2026-05-13 13:05,Medium,Closed,Anti-Fraud Service,Проверка операций,Application,Medium,Anti-Fraud,false,false
+INC-2026-010,2026-05-14 09:05,,Medium,Open,CRM Integration,,,Medium,,false,false

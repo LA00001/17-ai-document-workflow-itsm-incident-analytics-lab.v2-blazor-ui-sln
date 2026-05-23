@@ -1,0 +1,11 @@
+<div class="metric-card">
+    <span>@Title</span>
+    <strong>@Value</strong>
+    <small>@Hint</small>
+</div>
+
+@code {
+    [Parameter] public string Title { get; set; } = string.Empty;
+    [Parameter] public string Value { get; set; } = string.Empty;
+    [Parameter] public string Hint { get; set; } = string.Empty;
+}

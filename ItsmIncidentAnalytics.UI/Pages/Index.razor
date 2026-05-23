@@ -1,0 +1,161 @@
+@page "/"
+@inject ItsmAnalyticsDemoEngine Engine
+
+<PageTitle>ITSM Incident Analytics Lab</PageTitle>
+
+<section class="hero">
+    <div>
+        <div class="eyebrow">Проект 17</div>
+        <h1>ITSM Incident Analytics Lab</h1>
+        <p>
+            Демонстрационный стенд под вакансию <b>«Аналитик в ITSM-системе»</b>:
+            анализ технологических инцидентов, SLA/MTTR, RCA, качество данных в ITSM,
+            аудит мероприятий и управленческие рекомендации.
+        </p>
+    </div>
+    <div class="hero-card">
+        <div class="hero-number">17</div>
+        <div>Incident analytics • ITSM data quality • Management reports</div>
+    </div>
+</section>
+
+<section class="panel scenario-panel">
+    <label for="scenario">Сценарий анализа</label>
+    <textarea id="scenario" @bind="Scenario" rows="4"></textarea>
+    <button class="primary-button" @onclick="RunAnalysis">Запустить ITSM-анализ инцидентов</button>
+</section>
+
+@if (Result is not null)
+{
+    <section class="metrics-grid">
+        <MetricCard Title="Инцидентов" Value="@Result.TotalIncidents.ToString()" Hint="Всего в выборке" />
+        <MetricCard Title="Critical/High" Value="@Result.CriticalAndHighIncidents.ToString()" Hint="Высокая критичность" />
+        <MetricCard Title="SLA breached" Value="@Result.SlaBreachedIncidents.ToString()" Hint="Нарушение SLA" />
+        <MetricCard Title="SLA compliance" Value="@(Result.SlaCompliancePercent + "%")" Hint="Соблюдение SLA" />
+        <MetricCard Title="MTTR" Value="@(Result.AverageMttrHours + " ч")" Hint="Среднее восстановление" />
+        <MetricCard Title="Customer impact" Value="@Result.CustomerImpactIncidents.ToString()" Hint="Влияние на клиентов" />
+    </section>
+
+    <section class="two-column">
+        <div class="panel">
+            <h2>IT-услуги и влияние</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Сервис</th>
+                        <th>Инциденты</th>
+                        <th>SLA</th>
+                        <th>Клиенты</th>
+                        <th>MTTR</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Result.ServiceKpis)
+                    {
+                        <tr>
+                            <td>@item.ServiceName</td>
+                            <td>@item.Incidents</td>
+                            <td>@item.SlaBreaches</td>
+                            <td>@item.CustomerImpact</td>
+                            <td>@item.AverageMttrHours ч</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="panel">
+            <h2>Root cause trends</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Причина</th>
+                        <th>Кол-во</th>
+                        <th>SLA</th>
+                        <th>Вывод</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Result.RootCauseKpis)
+                    {
+                        <tr>
+                            <td>@item.RootCause</td>
+                            <td>@item.Incidents</td>
+                            <td>@item.SlaBreaches</td>
+                            <td>@item.Trend</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="two-column">
+        <div class="panel warning-panel">
+            <h2>Контроль качества данных ITSM</h2>
+            <ul class="finding-list">
+                @foreach (var finding in Result.DataQualityFindings.Take(8))
+                {
+                    <li>
+                        <b>@finding.IncidentId</b> — @finding.Finding
+                        <span>@finding.Risk</span>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        <div class="panel danger-panel">
+            <h2>Аудит мероприятий</h2>
+            <ul class="finding-list">
+                @foreach (var finding in Result.ActionAuditFindings)
+                {
+                    <li>
+                        <b>@finding.ActionId / @finding.IncidentId</b> — @finding.Finding
+                        <span>Ответственный: @finding.Owner. Риск: @finding.RiskLevel</span>
+                    </li>
+                }
+            </ul>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Timeline расширенного доклада по major incident</h2>
+        <div class="timeline">
+            @foreach (var item in Result.MajorIncidentTimeline)
+            {
+                <div class="timeline-item">
+                    <div class="timeline-time">@item.Time</div>
+                    <div>
+                        <b>@item.Event</b>
+                        <p>@item.Comment</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Управленческие рекомендации</h2>
+        <div class="recommendations">
+            @foreach (var recommendation in Result.Recommendations)
+            {
+                <article>
+                    <h3>@recommendation.Area</h3>
+                    <p>@recommendation.Recommendation</p>
+                    <span>@recommendation.ExpectedEffect</span>
+                </article>
+            }
+        </div>
+    </section>
+}
+
+@code {
+    private string Scenario { get; set; } = "Провести анализ технологических инцидентов за месяц: выявить проблемные IT-услуги, SLA breach, причины повторяемости, влияние на клиентский сервис, качество заполнения ITSM-карточек и просроченные мероприятия после разбора инцидентов.";
+
+    private ItsmAnalyticsResult? Result { get; set; }
+
+    private void RunAnalysis()
+    {
+        Result = Engine.Run(Scenario);
+    }
+}
